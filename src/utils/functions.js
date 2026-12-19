@@ -23,6 +23,12 @@ export const enToBnNumber = (number) => {
   return bnNumber === "০" ? "০০" : bnNumber;
 };
 
+export const formatGPA = (gpa) => {
+  return Number(gpa)
+    .toFixed(2)
+    .replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit]);
+};
+
 export function getBanglaPosition(rank = 0) {
   const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
   const specialSuffixMap = {

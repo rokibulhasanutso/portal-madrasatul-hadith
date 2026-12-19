@@ -15,7 +15,7 @@ import {
   Loader,
   Newspaper,
 } from "lucide-react";
-import { subjectsCodeWithLabels } from "@/static/subjects";
+import { subjectInfo, subjectsCodeWithLabels, workingDaysOfAttendence } from "@/static/subjects";
 
 const ResultUpdatePage = () => {
   const [searchParams] = useSearchParams();
@@ -51,9 +51,8 @@ const ResultUpdatePage = () => {
 
   const [query, setQuery] = useState([]);
   const [attendenceAccount, setAttendenceAccount] = useState([]);
-
-  // console.log(query);
-  // console.log(attendenceAccount);
+  
+  console.log(attendenceAccount, query);
 
   const getStudents = async () => {
     setLoading((prev) => ({ ...prev, students: true }));
@@ -117,8 +116,8 @@ const ResultUpdatePage = () => {
   const handleUpdateData = (studentId, subjectCode, getMarks) => {
     // console.log("call", studentId, subjectCode, marks);
     let marks = 0;
-    const workingDay = 283;
-    const attendenceFullMarks = 25;
+    const workingDay = workingDaysOfAttendence; // total working days of attendence
+    const attendenceFullMarks = subjectInfo[100]?.fullMarks || 0; // full marks of attendence
     let attendenceDay = 0,
       attendancePercentage = 0,
       attendenceMark = 0;
@@ -418,7 +417,7 @@ const ResultUpdatePage = () => {
                         {parseInt(subjectCode) === 100 ? (
                           <>
                             <span className="text-base">
-                              কার্যদিবসঃ {enToBnNumber(283)}দিন
+                              কার্যদিবসঃ {enToBnNumber(workingDaysOfAttendence)}দিন
                             </span>
                             <span className="text-base">
                               উপস্থিতিঃ{" "}

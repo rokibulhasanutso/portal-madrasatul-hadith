@@ -40,6 +40,7 @@ import RoutineModelTest from "./pages/test/RoutineModelTest";
 import StudentSalarySheet from "./pages/StudentSalarySheet";
 import MonthlyExam from "./pages/exam/monthlyExam/MonthlyExam";
 import ClassRoutine from "./pages/routine/ClassRoutine";
+import AppRoute from "./new_app/AppRoute";
 
 const App = () => {
   // const { data: resultData, loading: resultLoading } = useResultsData();
@@ -229,6 +230,10 @@ const App = () => {
         <Route path="exam-monthly" element={<MonthlyExam />} />
         <Route path="class-routine" element={<ClassRoutine />} />
       </Route>
+
+
+
+      <Route path="new" element={<AppRoute />} />
     </Routes>
   );
 };

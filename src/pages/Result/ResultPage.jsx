@@ -107,7 +107,7 @@ const ResultPage = () => {
   const { data: resultData, loading: resultLoading } = useResultsData();
   const { downloadPdf, loading: sheetDownloadLoading } = usePdfDownloader({
     sheetData: {
-      sheetName: `তৃতীয় সাময়িক পরীক্ষা ২০২৬ইং - ${classData?.[selectedForResult.class - 1]?.classLabel || "সকল"
+      sheetName: `বার্ষিক পরীক্ষা ২০২৬ইং - ${classData?.[selectedForResult.class - 1]?.classLabel || "সকল"
         } শ্রেণী${selectedForResult.roll
           ? ` - রোল ${enToBnNumber(selectedForResult.roll).padStart(2, "০")}`
           : ""
@@ -116,21 +116,24 @@ const ResultPage = () => {
     elementName: ".sheet",
   });
 
+  console.log(resultData);
+
   useEffect(() => {
     const getattendence = async () => {
       const { data } = await supabase.from("attendence").select("*");
 
-      // const mainData = resultData
-      //   .map((a1) => {
-      //     const match = data.find((a2) => a2.id === a1.id);
-      //     return match ? { ...a1, ...match } : null;
-      //   })
-      //   .filter(Boolean);
+      const mainData = resultData
+        .map((a1) => {
+          const match = data.find((a2) => a2.id === a1.id);
+          return match ? { ...a1, ...match } : a1;
+        })
+        .filter(Boolean);
 
-      // setMainResultData(mainData);
-      setMainResultData(resultData);
+      setMainResultData(mainData);
+      // setMainResultData(resultData);
 
       console.log(resultData);
+      console.log(mainData);
     };
     getattendence();
   }, [resultData]);
@@ -314,7 +317,7 @@ const ResultPage = () => {
                         >
                           <ResultMarkSheetTemplate
                             sheetName={"sheet"}
-                            examName="তৃতীয় সাময়িক পরীক্ষা ২০২৬ইং"
+                            examName="বার্ষিক পরীক্ষা ২০২৬ইং"
                             data={item}
                           />
                         </div>

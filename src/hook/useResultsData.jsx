@@ -4,7 +4,7 @@ import {
   subjectInfo as SUBJECTS_INFO,
 } from "../static/subjects.js";
 import supabase from "../supabase/config.js";
-import { getGrade } from "../utils/examFunctions.js";
+import { getGrade, gradePoints } from "../utils/examFunctions.js";
 
 const useResultsData = ({ idParam, classCodeParam, rollParams } = {}) => {
   const [data, setData] = useState([]);
@@ -60,6 +60,16 @@ const useResultsData = ({ idParam, classCodeParam, rollParams } = {}) => {
       });
 
       const totalGrade = getGrade(fullMarks, totalMarks);
+
+      const gpaOfFive = hasFail
+        ? "0.00"
+        : (
+          subjectResults.reduce(
+            (total, subject) => total + gradePoints[subject.grade],
+            0
+          ) / subjectResults.length
+        ).toFixed(2);
+
       let allOverGrade = hasFail
         ? "F"
         : totalGrade === "A+" && !allAPlus
@@ -76,6 +86,7 @@ const useResultsData = ({ idParam, classCodeParam, rollParams } = {}) => {
         total_obtained_marks: totalMarks,
         total_full_marks: fullMarks,
         grade: allOverGrade,
+        gpa: gpaOfFive,
         results: subjectResults,
         created_at: item.created_at,
       };

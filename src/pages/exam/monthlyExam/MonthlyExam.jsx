@@ -16,7 +16,7 @@ const MonthlyExam = () => {
 
   const [dataLoading, setDataLoading] = useState(false);
   const [students, setStudents] = useState([]);
-  const [classData, setClassData] = useState([]);
+  const [_, setClassData] = useState([]);
   const [isReadyToPrint, setIsReadyToPrint] = useState(false);
 
   const getStudentsByClass = async () => {
@@ -36,7 +36,7 @@ const MonthlyExam = () => {
       } else {
         setStudents(data || []);
       }
-    } catch (error) {
+    } catch {
       alert("An error occurred while fetching students data.");
     }
   };
@@ -87,7 +87,7 @@ const MonthlyExam = () => {
   const instituteInfo = {
     name: "মাদ্‌রাসাতুল হাদিস",
     address: "পুঠিয়ারপাড়, সরিষাবাড়ী, জামালপুর।",
-    examTitle: "তৃতীয় সাময়িক",
+    examTitle: "বার্ষিক",
     examYear: "২০২৬ইং",
     examStartTime: "সকাল ৯টা",
   };
@@ -118,18 +118,18 @@ const MonthlyExam = () => {
 
 
             {/* office routine */}
-            {/* <MonthlyExamOfficeRoutine
-              instituteInfo={instituteInfo}
-              data={routine.slice(0, 5)}
-            />
-
             <MonthlyExamOfficeRoutine
               instituteInfo={instituteInfo}
-              data={routine.slice(5, 8)}
+              data={routine.slice(0, 4)}
+            />
+
+            {/* <MonthlyExamOfficeRoutine
+              instituteInfo={instituteInfo}
+              data={routine.slice(7, 8)}
             /> */}
 
             {/* classbase routine */}
-            {/* <ClassBaseExamRoutine instituteInfo={instituteInfo} data={routine} /> */}
+            <ClassBaseExamRoutine instituteInfo={instituteInfo} data={routine.slice(0, 4)} />
 
             {/* student admit card */}
             <AdmitCardLayout
@@ -137,17 +137,17 @@ const MonthlyExam = () => {
               routine={routine}
               // data={students}
               data={students.filter(student =>
-                [8].includes(student.class_code))}
+                [1, 2, 3, 4].includes(student.class_code))}
             />
 
             {/* roll number slip */}
-            {/* <RollNumberSlip
+            <RollNumberSlip
               instituteInfo={instituteInfo}
-              data={students}
-              // data={students.filter(student =>
-              //   [1, 2, 3, 4, 5].includes(student.class_code)
-              // )}
-            /> */}
+              // data={students}
+              data={students.filter(student =>
+                [1, 2, 3, 4].includes(student.class_code)
+              )}
+            />
 
             {/* Class Room Tag */}
             {/* <ClassRoomTag instituteInfo={instituteInfo} data={classData} /> */}

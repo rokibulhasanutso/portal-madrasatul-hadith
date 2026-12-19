@@ -198,7 +198,7 @@ export const secondTermExamClassBySubjectCodes = {
   7: [100, 115, 116, 117, 101, 102, 103, 111, 112], // class 5
 };
 
-export const subjectInfo = {
+export const secondTermExamSubjectInfo = {
   100: { name: "হাজিরা", fullMarks: 25 },
   101: { name: "বাংলা", fullMarks: 100 },
   102: { name: "ইংরেজি", fullMarks: 100 },

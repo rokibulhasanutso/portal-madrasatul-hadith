@@ -11,7 +11,7 @@ const MonthlyExamOfficeRoutine = ({ data = [], instituteInfo }) => {
         size="A4"
         // orientation=""
         padding={{ x: 2, y: 0, unit: "cm" }}
-        className="flex flex-col justify-center text-[12.5pt]"
+        className="flex flex-col justify-center text-[14pt]"
       >
         {/* Header */}
         <div className="text-center mb-6 mt-6">
@@ -28,7 +28,7 @@ const MonthlyExamOfficeRoutine = ({ data = [], instituteInfo }) => {
         </div>
 
         {/* ===================== ROUTINE TABLE ===================== */}
-        <table className="table-fixed w-full border-3 border-gray-500 border-collapse mb-4 text-[13pt]">
+        <table className="table-fixed w-full border-3 border-gray-500 border-collapse mb-4">
           <thead>
             <tr>
               <th className="border-2 border-gray-300 py-2">
@@ -47,9 +47,7 @@ const MonthlyExamOfficeRoutine = ({ data = [], instituteInfo }) => {
             {examDates.map((exam, rowIndex) => (
               <tr key={rowIndex} className="text-center">
                 <td className="border-2 border-gray-300 py-2 font-semibold">
-                  {exam.date}
-                  <br />
-                  ({exam.week})
+                  {exam.date} ({exam.week})
                 </td>
 
                 {data.map((cls, colIndex) => (

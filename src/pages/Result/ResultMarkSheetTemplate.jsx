@@ -1,4 +1,5 @@
-import { enToBnNumber, getBanglaPosition } from "../../utils/functions";
+import { customAlphabet } from "nanoid";
+import { enToBnNumber, formatGPA, getBanglaPosition } from "../../utils/functions";
 
 const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
 
@@ -22,7 +23,7 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
             <h2 className="font-semibold">{examName}</h2>
           </div>
 
-          <div className="space-y-8 my-8 flex-1">
+          <div className="space-y-8 mt-8 flex-1">
             {/* student info details */}
             <div className="flex w-full justify-between">
               <div className="w-1/2">
@@ -51,6 +52,10 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
                       <td>{data?.grade}</td>
                     </tr>
                     <tr>
+                      <td>প্রাপ্ত জিপিএঃ</td>
+                      <td>{formatGPA(data?.gpa)} (৫.০০-এর মধ্যে)</td>
+                    </tr>
+                    <tr>
                       <td>স্থান অর্জন</td>
                       <td>{getBanglaPosition(data?.placement)}</td>
                     </tr>
@@ -62,7 +67,7 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
               <div className="w-1/3">
                 <table className="border-collapse **:border **:border-gray-400 **:py-0.5 w-full text-base text-center">
                   <thead>
-                    <tr>
+                    <tr className="bg-stone-400/45">
                       <th>নম্বরের পরিসর</th>
                       <th>গ্রেড সমূহ</th>
                     </tr>
@@ -105,9 +110,9 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
             <div className="">
               <table className="border-collapse w-full **:py-1 **:border **:border-gray-400 font-medium">
                 <thead>
-                  <tr>
+                  <tr className="bg-stone-400/45">
                     <th className="w-[60px]">ক্রঃ নংঃ</th>
-                    <th>বিষয়</th>
+                    <th>বিষয়</th>
                     <th className="w-[90px]">পূর্ণমান</th>
                     <th className="w-[90px]">প্রাপ্ত নম্বর</th>
                     <th className="w-[90px]">প্রাপ্ত গ্রেড</th>
@@ -126,36 +131,42 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
                       </tr>
                     ))}
 
-                  {/* <tr>
-                    <td colSpan={5} className="px-3 leading-none">
+                  <tr>
+                    <td colSpan={5} className="!pt-2 text-center font-bold">
                       অতিরিক্ত নাম্বার
                     </td>
                   </tr>
-                  <tr className="*:border text-center ">
+                  <tr className="text-center">
                     <td>{enToBnNumber(data?.results.length)}</td>
-                    <td className="px-4 py-0 text-left flex border-none **:border-none">
-                      <span>হাজিরা নাম্বার</span>
-                      <span className="pl-5 !py-0 border-none *:block">
-                        <span className="p-0 leading-none">উপস্থিতিঃ {enToBnNumber(data?.present)} দিন</span>
-                        <span className="p-0 leading-none">অনুপস্থিতিঃ {enToBnNumber(data?.absent)} দিন</span>
-                      </span>
+                    <td className="pl-4 !py-0 text-left flex justify-between border-none *:border-none">
+                      <div className="text-nowrap self-center">হাজিরা নাম্বার</div>
+                      <div className="flex *:w-20 !pb-0 *:!py-0 !py-0 *:leading-none *:border-none">
+                        <div className="text-center">
+                          <div className="!border-y-0 !border-r-0 !pt-2">উপস্থিতি</div>
+                          <div className="!border-b-0 !border-r-0 !pt-2">{enToBnNumber(data?.present || 0)} দিন</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="!border-y-0 !border-r-0 !pt-2">অনুপস্থিতি</div>
+                          <div className="!border-b-0 !border-r-0 !pt-2">{enToBnNumber(data?.absent || 0)} দিন</div>
+                        </div>
+                      </div>
                     </td>
-                    <td>{enToBnNumber(data?.results[0]?.full_marks)}</td>
+                    <td>{enToBnNumber(data?.results[data?.results.length - 1]?.full_marks)}</td>
                     <td>
-                      {enToBnNumber(data?.results[0]?.obtained_marks.toFixed(2))}
+                      {enToBnNumber(data?.results[data?.results.length - 1]?.obtained_marks.toFixed(3))}
                     </td>
-                    <td>{data?.results[0]?.grade}</td>
-                  </tr> */}
+                    <td>{data?.results[data?.results.length - 1]?.grade}</td>
+                  </tr>
 
                   {/* total result table */}
-                  <tr className="*:border text-center ">
+                  <tr className="*:border text-center font-semibold *:bg-stone-400/45">
                     <td
                       colSpan={2}
-                      className="!border-l-transparent !border-b-transparent"
+                      className="!border-l-transparent !border-b-transparent !bg-transparent"
                     />
                     <td>{enToBnNumber(data?.total_full_marks)}</td>
                     <td>
-                      {enToBnNumber(data?.total_obtained_marks.toFixed(2))}
+                      {enToBnNumber(data?.total_obtained_marks.toFixed(3))}
                     </td>
                     <td>{data?.grade}</td>
                   </tr>
@@ -189,6 +200,9 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
               <p>মাদ্‌রাসাতুল হদিস</p>
             </div>
           </div>
+          <div className="absolute *:inline-block text-xs left-1.5 bottom-0 font-rajdhani font-medium">
+            <p className="font-bangla">সফটওয়্যার নির্মাতা - রকিবুল হাসান উৎস</p>
+            <p className="pl-2 text-nowrap">[*\@\sheet_id - {customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 10)()}]</p>          </div>
         </div>
       </div>
     </div>

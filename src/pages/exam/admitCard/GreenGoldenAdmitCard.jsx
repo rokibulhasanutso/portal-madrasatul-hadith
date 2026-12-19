@@ -1,3 +1,4 @@
+import { groupArray } from '@/utils/array';
 import { enToBnNumber } from '@/utils/functions';
 import { nanoid } from 'nanoid';
 import { QRCodeSVG } from 'qrcode.react';
@@ -104,47 +105,9 @@ const GreenGoldenAdmitCard = ({ instituteInfo, student, examRoutine }) => {
               </h1>
               <div>
 
-                {/* <table className="border-collapse w-full border-2 border-gray-500">
+                <table className="text-[13pt]  border-collapse w-full border-2 border-green-900 bg-green-700/5">
                   <tbody>
-                    <tr className="*:border *:border-gray-500 *:w-1/10 text-center">
-                      <td>তারিখ</td>
-                      <td>বার</td>
-                      <td className="!w-2/10">বিষয়</td>
-
-                      <td className="!w-1/20 border-b-transparent"></td>
-
-                      <td>তারিখ</td>
-                      <td>বার</td>
-                      <td className="!w-2/10">বিষয়</td>
-                    </tr>
-
-                    {groupArray(
-                      examRoutine?.routine || [],
-                      1,
-                    ).map((group, i) => (
-                      <tr
-                        key={i}
-                        className="*:border *:border-gray-500 *:leading-4.5"
-                      >
-                        {group.map((item, idx) => (
-                          <React.Fragment key={idx}>
-                            <td>{item?.date}</td>
-                            <td>{item?.week}</td>
-                            <td className="!w-2/10">{item?.subject}</td>
-                            
-                            {idx !== group.length - 1 && (
-                              <td className="!w-1/20 border-b-transparent"></td>
-                            )}
-                          </React.Fragment>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table> */}
-
-                <table className=" text-[13pt]  border-collapse w-full border-2 border-green-900 bg-green-700/5">
-                  <tbody>
-                    <tr className="*:border *:border-gray-500 *:w-1/10 text-center *:leading-4.5 *:pt-1.5">
+                    <tr className="*:border *:border-gray-500 text-center *:leading-4.5 *:pt-1.5">
                       <td>তারিখ</td>
                       <td>বার</td>
                       <td className="!w-1/2">বিষয়</td>
@@ -152,21 +115,59 @@ const GreenGoldenAdmitCard = ({ instituteInfo, student, examRoutine }) => {
                     {examRoutine?.routine?.map((item, idx) => (
                       <tr
                         key={idx}
-                        className="*:border *:border-gray-500 *:leading-4.5 text-center"
+                        className="*:border *:border-gray-500 *:leading-4.5 text-center *:px-1 *:pt-1"
                       >
                         <td>{item?.date}</td>
                         <td>{item?.week}</td>
-                        <td className="!w-1/2 text-left px-2">{item?.subject}</td>
+                        <td className="!w-1/2 text-left !px-2.5">{item?.subject}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+
+                {/* <table className="text-[11pt] border-collapse w-full border-2 border-green-900 bg-green-700/5">
+                  <tbody>
+                    <tr className="*:border *:border-gray-500 text-center *:leading-4.5 *:pt-1.5 ">
+                      <td>তারিখ</td>
+                      <td>বার</td>
+                      <td className="!w-1/4">বিষয়</td>
+
+                      <td className="!w-20 !border-b-transparent"></td>
+
+                      <td>তারিখ</td>
+                      <td>বার</td>
+                      <td className="!w-1/4">বিষয়</td>
+                    </tr>
+
+                    {groupArray(
+                      examRoutine?.routine.filter(i => i.subject !== "*") || [],
+                      1,
+                    ).map((group, idx) => (
+                      <tr
+                        key={idx}
+                        className="*:border *:border-gray-500 *:leading-4.5 text-center *:px-1 *:pt-1"
+                      >
+                        {group.map((item, idx) => (
+                          <React.Fragment key={idx}>
+                            <td>{item?.date}</td>
+                            <td>{item?.week}</td>
+                            <td className="!w-1/2 text-left !px-2.5">{item?.subject}</td>
+
+                            {idx !== group.length - 1 && (
+                              <td className="!w-1/20 !border-b-transparent"></td>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table> */}
               </div>
             </div>
 
             {/* aditional info */}
-            <div className="flex justify-between items-end text-green-900">
-              <div className='flex gap-1.5 text-[12pt] font-semibold pl-7 pb-1.5'>
+            <div className="flex justify-between items-end text-green-900 text-[11pt]">
+              <div className='flex gap-1.5 text-inherit font-semibold pl-6'>
                 <p>***</p>
                 <p>পরীক্ষা প্রতিদিন সকাল ৯টা ও বিকাল ২টা থেকে শুরু হবে ইনশাআল্লাহ।</p>
               </div>
@@ -176,7 +177,7 @@ const GreenGoldenAdmitCard = ({ instituteInfo, student, examRoutine }) => {
                   alt="singnature"
                   className="w-25 -mb-2"
                 />
-                <p className="text-sm font font-semibold">পরিচালকের স্বাক্ষর</p>
+                <p className="text-inherit text-center font font-semibold">পরিচালকের স্বাক্ষর</p>
               </div>
             </div>
           </div>
