@@ -30,7 +30,7 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
                     className="size-40"
                   />
 
-                  <p className="absolute top-17 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl font-semibold">
+                  <p className="absolute top-16 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl font-semibold">
                     {data?.placement === 1 && <>1<sup className="text-2xl">st</sup></>}
                     {data?.placement === 2 && <>2<sup className="text-2xl">nd</sup></>}
                     {data?.placement === 3 && <>3<sup className="text-2xl">rd</sup></>}
@@ -224,8 +224,8 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
             </div>
           </div>
           <div className="absolute *:inline-block text-xs left-1.5 bottom-0 font-rajdhani font-medium">
-            <p className="font-bangla">সফটওয়্যার নির্মাতা - রকিবুল হাসান উৎস</p>
-            <p className="pl-2 text-nowrap">[*\@\sheet_id - {customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 10)()}]</p>          </div>
+            <p className="font-bangla text-nowrap">সফটওয়্যার নির্মাতা - রকিবুল হাসান উৎস</p>
+            <p className="pl-1 text-nowrap font-bold">| {customAlphabet("abcdefghijklmnopqrstuvwxyz0123456789", 10)()}</p>          </div>
         </div>
       </div>
     </div>
