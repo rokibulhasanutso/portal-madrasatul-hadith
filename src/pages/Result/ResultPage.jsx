@@ -5,7 +5,6 @@ import BackgroundBlurWrapper from "../../components/BackgroundBlurWrapper";
 import { BookOpenCheck, Download, Loader2, NotebookPen } from "lucide-react";
 import Button from "../../components/Button";
 import SelectInput from "../../components/SelectInput";
-// import AdjustSheetMobileScreen from "../../components/AdjustSheetMobileScreen";
 const AdjustSheetMobileScreen = React.lazy(() =>
   import("../../components/AdjustSheetMobileScreen")
 );
@@ -116,8 +115,6 @@ const ResultPage = () => {
     elementName: ".sheet",
   });
 
-  console.log(resultData);
-
   useEffect(() => {
     const getattendence = async () => {
       const { data } = await supabase.from("attendence").select("*");
@@ -131,9 +128,6 @@ const ResultPage = () => {
 
       setMainResultData(mainData);
       // setMainResultData(resultData);
-
-      console.log(resultData);
-      console.log(mainData);
     };
     getattendence();
   }, [resultData]);

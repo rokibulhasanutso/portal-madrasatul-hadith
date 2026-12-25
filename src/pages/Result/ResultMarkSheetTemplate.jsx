@@ -1,5 +1,6 @@
 import { customAlphabet } from "nanoid";
 import { enToBnNumber, formatGPA, getBanglaPosition } from "../../utils/functions";
+import priceMedel from "/assets/gold_award_300x300.png";
 
 const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
 
@@ -17,7 +18,25 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
                 alt="logo"
                 className="w-24 absolute -top-2"
               />
+              {/* 🏆 */}
+              {/* 🥇 */}
+
               <h1 className="font-galada text-3xl my-4">মাদ্‌রাসাতুল হাদিস</h1>
+              {[1, 2, 3].includes(data?.placement) && (
+                <div className="absolute -top-7 right-0">
+                  <img
+                    src={priceMedel}
+                    alt="price model"
+                    className="size-40"
+                  />
+
+                  <p className="absolute top-17 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl font-semibold">
+                    {data?.placement === 1 && <>1<sup className="text-2xl">st</sup></>}
+                    {data?.placement === 2 && <>2<sup className="text-2xl">nd</sup></>}
+                    {data?.placement === 3 && <>3<sup className="text-2xl">rd</sup></>}
+                  </p>
+                </div>
+              )}
             </div>
             <h2 className="text-lg font-semibold">একাডেমিক ট্রান্সক্রিপ্ট</h2>
             <h2 className="font-semibold">{examName}</h2>
@@ -53,12 +72,16 @@ const ResultMarkSheetTemplate = ({ sheetName, data, examName }) => {
                     </tr>
                     <tr>
                       <td>প্রাপ্ত জিপিএঃ</td>
-                      <td>{formatGPA(data?.gpa)} (৫.০০-এর মধ্যে)</td>
+                      <td className="text-nowrap">{formatGPA(data?.gpa)} (৫.০০-এর মধ্যে)</td>
                     </tr>
-                    <tr>
-                      <td>স্থান অর্জন</td>
-                      <td>{getBanglaPosition(data?.placement)}</td>
-                    </tr>
+                    {
+                      data?.grade !== "F" && (
+                        <tr>
+                          <td>স্থান অর্জনঃ</td>
+                          <td>{getBanglaPosition(data?.placement)}</td>
+                        </tr>
+                      )
+                    }
                   </tbody>
                 </table>
               </div>

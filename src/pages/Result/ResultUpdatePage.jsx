@@ -51,8 +51,6 @@ const ResultUpdatePage = () => {
 
   const [query, setQuery] = useState([]);
   const [attendenceAccount, setAttendenceAccount] = useState([]);
-  
-  console.log(attendenceAccount, query);
 
   const getStudents = async () => {
     setLoading((prev) => ({ ...prev, students: true }));
